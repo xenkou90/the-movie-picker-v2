@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18
+    container_name: movie-picker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - movie-picker-data:/var/lib/postgresql
+
+volumes:
+  movie-picker-data:
