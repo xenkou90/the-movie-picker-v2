@@ -7,6 +7,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Tier {
+  MAINSTREAM
+  DEEP
+}
+
 model Movie {
   id          Int       @id @default(autoincrement())
   tmdbId      Int       @unique
@@ -18,6 +23,7 @@ model Movie {
   runtime     Int?
   genres      String[]
   imdbId      String?
+  tier        Tier      @default(MAINSTREAM)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
