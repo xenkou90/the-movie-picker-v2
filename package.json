@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "sync": "tsx scripts/sync-movies.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.0",
@@ -34,6 +35,7 @@
     "prettier": "3.9.5",
     "prisma": "^7.9.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   }
 }
